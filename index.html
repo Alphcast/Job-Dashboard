@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Jobie Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#4f2dbf",
+            blueCard: "#4ea5f5",
+            greenCard: "#3ccf91",
+            limeCard: "#8bc34a",
+          },
+        },
+      },
+    };
+  </script>
+</head>
+
+<body class="bg-gray-100 font-sans">
+
+<div class="flex min-h-screen">
+
+  <!-- SIDEBAR -->
+  <aside class="w-64 bg-primary text-white p-6 space-y-8">
+    <h1 class="text-2xl font-bold">Jobie</h1>
+
+    <nav class="space-y-4 text-sm">
+      <a class="flex items-center gap-2 bg-white/20 px-4 py-2 rounded-lg">Dashboard</a>
+      <a class="flex items-center gap-2 opacity-80 hover:opacity-100">Search Job</a>
+      <a class="flex items-center gap-2 opacity-80 hover:opacity-100">Applications</a>
+      <a class="flex items-center gap-2 opacity-80 hover:opacity-100">Message</a>
+      <a class="flex items-center gap-2 opacity-80 hover:opacity-100">Statistics</a>
+      <a class="flex items-center gap-2 opacity-80 hover:opacity-100">News</a>
+    </nav>
+
+    <p class="text-xs opacity-60 mt-auto">© 2020 Jobie</p>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="flex-1 p-6 space-y-6">
+
+    <!-- TOP BAR -->
+    <div class="flex justify-between items-center">
+      <h2 class="text-xl font-semibold">Dashboard</h2>
+
+      <div class="flex items-center gap-4">
+        <input
+          id="search"
+          onkeyup="searchJobs()"
+          placeholder="Search something here..."
+          class="px-4 py-2 rounded-lg border focus:outline-primary w-72"
+        />
+
+        <button onclick="showNotifications()" class="relative">
+          🔔
+          <span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs px-1 rounded-full">52</span>
+        </button>
+
+        <div class="text-right">
+          <p class="font-semibold">Oda Dink</p>
+          <small class="text-gray-500">Super Admin</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <section class="grid grid-cols-4 gap-4">
+      <div class="bg-primary text-white p-5 rounded-xl">
+        <p>Interviews Schedule</p>
+        <h2 class="text-2xl font-bold">86</h2>
+      </div>
+
+      <div class="bg-blueCard text-white p-5 rounded-xl">
+        <p>Application Sent</p>
+        <h2 class="text-2xl font-bold">75</h2>
+      </div>
+
+      <div class="bg-greenCard text-white p-5 rounded-xl">
+        <p>Profile Viewed</p>
+        <h2 class="text-2xl font-bold">45,673</h2>
+      </div>
+
+      <div class="bg-limeCard text-white p-5 rounded-xl">
+        <p>Unread Message</p>
+        <h2 class="text-2xl font-bold">93</h2>
+      </div>
+    </section>
+
+    <!-- CONTENT GRID -->
+    <section class="grid grid-cols-3 gap-6">
+
+      <!-- PROFILE -->
+      <div class="bg-white p-6 rounded-xl shadow space-y-4">
+        <div class="text-center">
+          <img src="https://i.pravatar.cc/100" class="mx-auto rounded-full mb-2" />
+          <h3 class="font-semibold">Oda Dink</h3>
+          <p class="text-sm text-gray-500">Programmer</p>
+        </div>
+
+        <div class="flex justify-around text-sm">
+          <div>PHP<br><b>66%</b></div>
+          <div>Vue<br><b>31%</b></div>
+          <div>Laravel<br><b>7%</b></div>
+        </div>
+
+        <h4 class="font-semibold">Recent Activities</h4>
+        <ul class="text-sm space-y-2">
+          <li>✔ Application accepted</li>
+          <li>✔ Interview scheduled</li>
+          <li>✔ Profile viewed</li>
+        </ul>
+      </div>
+
+      <!-- VACANCY STATS -->
+      <div class="col-span-2 bg-white p-6 rounded-xl shadow">
+        <div class="flex justify-between mb-4">
+          <h3 class="font-semibold">Vacancy Stats</h3>
+          <select onchange="changeStats(this.value)" class="border rounded px-2 py-1">
+            <option>This Month</option>
+            <option>Last Month</option>
+          </select>
+        </div>
+
+        <!-- Chart Placeholder -->
+        <div id="chart" class="h-56 bg-gray-100 rounded flex items-center justify-center">
+          📊 Vacancy Chart (JS Ready)
+        </div>
+      </div>
+
+    </section>
+
+    <!-- RECOMMENDED JOBS -->
+    <section>
+      <h3 class="font-semibold mb-3">Recommended Jobs</h3>
+
+      <div class="grid grid-cols-3 gap-4">
+        <div class="bg-white p-5 rounded-xl shadow job-card">
+          <h4 class="font-semibold">Database Programmer</h4>
+          <p class="text-sm text-gray-500">London, England</p>
+          <p class="text-primary font-semibold mt-2">$14,000 - $25,000</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl shadow job-card">
+          <h4 class="font-semibold">Senior Programmer</h4>
+          <p class="text-sm text-gray-500">Manchester, England</p>
+          <p class="text-primary font-semibold mt-2">$14,000 - $25,000</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl shadow job-card">
+          <h4 class="font-semibold">Intern UX Designer</h4>
+          <p class="text-sm text-gray-500">Remote</p>
+          <p class="text-primary font-semibold mt-2">$14,000 - $25,000</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED COMPANIES -->
+    <section>
+      <h3 class="font-semibold mb-3">Featured Companies</h3>
+
+      <div class="grid grid-cols-5 gap-4">
+        <div class="bg-white p-4 rounded-xl shadow text-center">Herman-Carter</div>
+        <div class="bg-white p-4 rounded-xl shadow text-center">Funk Inc.</div>
+        <div class="bg-white p-4 rounded-xl shadow text-center">Williamson</div>
+        <div class="bg-white p-4 rounded-xl shadow text-center">Donnelly</div>
+        <div class="bg-white p-4 rounded-xl shadow text-center">Herman-Carter</div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+  function showNotifications() {
+    alert("You have 52 new notifications");
+  }
+
+  function searchJobs() {
+    const query = document.getElementById("search").value.toLowerCase();
+    document.querySelectorAll(".job-card").forEach(card => {
+      card.style.display = card.innerText.toLowerCase().includes(query)
+        ? "block"
+        : "none";
+    });
+  }
+
+  function changeStats(period) {
+    document.getElementById("chart").innerText =
+      "📊 Showing stats for: " + period;
+  }
+</script>
+
+</body>
+</html>
